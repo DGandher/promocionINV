@@ -64,14 +64,13 @@
             width: 85%;
             max-width: 650px;
             height: 85%;
-            object-fit: contain; /* Cambia a 'cover' y width/height a 100% si subes una foto panorámica */
+            object-fit: contain;
             object-position: center;
-            opacity: 0.14; /* Ajusta entre 0.10 y 0.35 según qué tan visible quieras el fondo */
+            opacity: 0.14;
             filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.3));
             transition: opacity 0.5s ease;
         }
 
-        /* Degradado sutil sobre el fondo para mantener legibilidad */
         .bg-photo-overlay {
             position: absolute;
             inset: 0;
@@ -987,8 +986,11 @@
         </div>
     </div>
 
-    <audio id="bgMusic" preload="auto">
-        <source src="cuando Pienses En Volver.mp3" type="audio/mpeg">
+    <!-- AUDIO CON TRIPLE RESPALDO AUTOMÁTICO DE RUTA -->
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="./musica.mp3" type="audio/mpeg">
+        <source src="./cuando%20Pienses%20En%20Volver.mp3" type="audio/mpeg">
+        <source src="https://raw.githubusercontent.com/DGandher/promocionINV/main/cuando%20Pienses%20En%20Volver.mp3" type="audio/mpeg">
     </audio>
 
     <button id="musicToggle" class="music-controller" onclick="toggleAudio()" title="Controlar Música">🎵</button>
@@ -1094,9 +1096,32 @@
         const audio = document.getElementById('bgMusic');
         const musicBtn = document.getElementById('musicToggle');
 
+        function iniciarReproduccion() {
+            audio.volume = 0.85;
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    musicBtn.classList.add('playing');
+                    musicBtn.innerText = '🔊';
+                }).catch(err => {
+                    console.warn('Reintentando carga de audio...', err);
+                    audio.load();
+                    audio.play().then(() => {
+                        musicBtn.classList.add('playing');
+                        musicBtn.innerText = '🔊';
+                    }).catch(e => {
+                        console.error('No se pudo reproducir el audio:', e);
+                    });
+                });
+            }
+        }
+
         function openEnvelope() {
             if (isOpen) return;
             isOpen = true;
+
+            iniciarReproduccion();
 
             const flap = document.getElementById('flap');
             const envelope = document.getElementById('envelope');
@@ -1111,11 +1136,6 @@
                 colors: ['#d4af37', '#fcf6ba', '#aa771c', '#ffffff']
             });
 
-            audio.play().then(() => {
-                musicBtn.classList.add('playing');
-                musicBtn.innerText = '🔊';
-            }).catch(e => console.log('Autoplay audio browser restriction:', e));
-
             setTimeout(() => {
                 envelope.style.opacity = '0';
                 envelope.style.transform = 'scale(0.8) translateY(-100px)';
@@ -1129,9 +1149,7 @@
 
         function toggleAudio() {
             if (audio.paused) {
-                audio.play();
-                musicBtn.classList.add('playing');
-                musicBtn.innerText = '🔊';
+                iniciarReproduccion();
             } else {
                 audio.pause();
                 musicBtn.classList.remove('playing');
@@ -1146,14 +1164,6 @@
 
         document.addEventListener('visibilitychange', () => {
             if (document.hidden && !audio.paused) {
-                audio.pause();
-                musicBtn.classList.remove('playing');
-                musicBtn.innerText = '🎵';
-            }
-        });
-
-        window.addEventListener('blur', () => {
-            if (!audio.paused) {
                 audio.pause();
                 musicBtn.classList.remove('playing');
                 musicBtn.innerText = '🎵';
