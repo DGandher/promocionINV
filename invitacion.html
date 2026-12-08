@@ -17,7 +17,7 @@
         :root {
             --primary-dark: #050d1a;
             --primary-bg: #0a192f;
-            --primary-card: rgba(15, 23, 42, 0.75);
+            --primary-card: rgba(15, 23, 42, 0.80);
             --gold-light: #f3e5ab;
             --gold-main: #d4af37;
             --gold-dark: #996515;
@@ -46,6 +46,34 @@
             position: relative;
         }
 
+        /* CONTENEDOR DE FOTO DE FONDO EN PNG */
+        .bg-photo-wrapper {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0.25; /* Ajusta este valor (0.1 a 0.6) según qué tan visible quieras la foto */
+            filter: contrast(1.05) saturate(1.1);
+            transition: opacity 0.5s ease;
+        }
+
+        /* Degradado sutil sobre la foto para mantener legibilidad */
+        .bg-photo-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(5, 13, 26, 0.35) 0%, rgba(5, 13, 26, 0.88) 100%);
+        }
+
         #particleCanvas {
             position: fixed;
             top: 0;
@@ -60,7 +88,7 @@
             position: relative;
             z-index: 10;
             width: 100%;
-            max-width: 650px;
+            max-width: 680px;
             padding: 20px;
             perspective: 1200px;
             display: flex;
@@ -151,7 +179,6 @@
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
         }
 
-        /* UBICACIÓN CONTROLADA DE LA INSIGNIA */
         .envelope-insignia {
             position: absolute;
             top: 165px;
@@ -159,7 +186,7 @@
             transform: translateX(-50%);
             width: 48px;
             max-height: 48px;
-            font-size: 0; /* Previene desbordamiento de texto alt */
+            font-size: 0;
             filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.9));
             object-fit: contain;
             z-index: 7;
@@ -237,7 +264,7 @@
             border: 1px solid rgba(212, 175, 55, 0.4);
             border-radius: 24px;
             padding: 35px 28px;
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(14px);
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(212, 175, 55, 0.1);
             text-align: center;
             display: none;
@@ -246,12 +273,23 @@
             transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
             z-index: 20;
+            margin: 20px 0;
         }
 
         .invitation-card.active {
             display: block;
             opacity: 1;
             transform: translateY(0) scale(1);
+        }
+
+        .honor-tag {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold-main);
+            margin-bottom: 8px;
+            font-weight: 700;
         }
 
         .card-header h1 {
@@ -267,38 +305,172 @@
         }
 
         .card-header .subtitle {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: #cbd5e1;
             font-weight: 500;
             letter-spacing: 1px;
-            margin-bottom: 25px;
+            margin-bottom: 16px;
+        }
+
+        .invitation-intro {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+            max-width: 540px;
+            margin: 0 auto 10px auto;
+            font-style: italic;
+        }
+
+        .ceremony-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            margin-top: 8px;
+            letter-spacing: 1px;
         }
 
         .divider {
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-            margin: 20px auto;
-            width: 80%;
+            margin: 24px auto;
+            width: 85%;
         }
 
-        .students-section {
-            margin: 25px 0;
-            text-align: center;
-        }
-
-        .students-section h2 {
+        .section-title {
             font-family: 'Cinzel', serif;
             color: var(--gold-main);
             font-size: 1.25rem;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             letter-spacing: 1px;
         }
 
+        /* Autoridades y Junta Directiva */
+        .authorities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .info-box .role {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold-main);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .info-box .person {
+            font-size: 0.88rem;
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            text-align: left;
+        }
+
+        .board-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--gold-main);
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+        }
+
+        .board-item strong {
+            color: var(--gold-light);
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .board-item span {
+            color: #e2e8f0;
+        }
+
+        /* Programa General */
+        .program-container {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            padding: 18px 20px;
+            max-height: 360px;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .program-container::-webkit-scrollbar,
+        .students-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+        .program-container::-webkit-scrollbar-thumb,
+        .students-grid::-webkit-scrollbar-thumb {
+            background: var(--gold-main);
+            border-radius: 4px;
+        }
+        .program-container::-webkit-scrollbar-track,
+        .students-grid::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .program-list {
+            list-style: none;
+            position: relative;
+            padding-left: 20px;
+            border-left: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        .program-item {
+            position: relative;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            line-height: 1.4;
+        }
+
+        .program-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .program-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 5px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--gold-main);
+            box-shadow: 0 0 8px var(--gold-main);
+        }
+
+        .program-item strong {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* Estudiantes */
         .students-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
             gap: 10px;
-            max-height: 280px;
+            max-height: 260px;
             overflow-y: auto;
             padding: 10px;
             background: rgba(255, 255, 255, 0.02);
@@ -306,23 +478,12 @@
             border-radius: 12px;
         }
 
-        .students-grid::-webkit-scrollbar {
-            width: 6px;
-        }
-        .students-grid::-webkit-scrollbar-thumb {
-            background: var(--gold-main);
-            border-radius: 4px;
-        }
-        .students-grid::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.2);
-        }
-
         .student-card {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(212, 175, 55, 0.3);
             border-radius: 8px;
             padding: 10px 12px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--gold-light);
             display: flex;
             align-items: center;
@@ -338,17 +499,18 @@
             background: rgba(212, 175, 55, 0.12);
         }
 
+        /* Fecha y Countdown */
         .event-date-badge {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 600;
             color: var(--gold-light);
             background: rgba(212, 175, 55, 0.12);
             border: 1px solid var(--gold-main);
-            padding: 6px 18px;
+            padding: 8px 18px;
             border-radius: 20px;
             display: inline-block;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
         }
 
         .countdown-title {
@@ -364,7 +526,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 12px;
-            margin: 20px 0 30px 0;
+            margin: 15px 0 25px 0;
         }
 
         .time-card {
@@ -399,12 +561,13 @@
             display: block;
         }
 
+        /* Ubicación y Vestimenta */
         .location-card {
             background: rgba(255, 255, 255, 0.03);
             border: 1px dashed rgba(212, 175, 55, 0.35);
             border-radius: 16px;
             padding: 20px;
-            margin: 25px 0;
+            margin: 20px 0;
         }
 
         .location-card h3 {
@@ -419,10 +582,28 @@
         }
 
         .location-card p {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: #cbd5e1;
             margin-bottom: 16px;
-            line-height: 1.4;
+            line-height: 1.5;
+        }
+
+        .dress-code-box {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .dress-pill {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: 500;
         }
 
         .btn-maps {
@@ -452,14 +633,7 @@
             box-shadow: 0 8px 25px var(--gold-glow);
         }
 
-        .rsvp-section h2 {
-            font-family: 'Cinzel', serif;
-            color: var(--gold-main);
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            letter-spacing: 1px;
-        }
-
+        /* RSVP */
         form {
             display: flex;
             flex-direction: column;
@@ -543,6 +717,22 @@
         .exito { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid #22c55e; }
         .error { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
 
+        .closing-note {
+            margin-top: 28px;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .closing-date {
+            margin-top: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+        }
+
         .music-controller {
             position: fixed;
             bottom: 24px;
@@ -581,6 +771,7 @@
             .stage-wrapper { padding: 12px; }
             .invitation-card { padding: 25px 18px; }
             .card-header h1 { font-size: 1.75rem; }
+            .ceremony-title { font-size: 1.2rem; }
             .countdown-grid { gap: 8px; }
             .time-value { font-size: 1.3rem; }
             .envelope-container { height: 280px; }
@@ -592,6 +783,12 @@
 </head>
 <body>
 
+    <!-- FOTO DE FONDO (Coloca tu imagen PNG con el nombre "fondo.png" en la misma carpeta) -->
+    <div class="bg-photo-wrapper">
+        <img id="customBgImage" src="fondo.png" alt="" onerror="this.style.display='none'">
+        <div class="bg-photo-overlay"></div>
+    </div>
+
     <canvas id="particleCanvas"></canvas>
 
     <div class="stage-wrapper">
@@ -602,7 +799,6 @@
                     <span class="seal-icon">🎓</span>
                 </div>
                 
-                <!-- CARGA CON FALLBACK AUTOMÁTICO DE MAYÚSCULAS/MINÚSCULAS -->
                 <img src="poli.png" 
                      onerror="if (this.src.indexOf('Insignia.png') === -1) { this.src='Insignia.png'; } else { this.src='https://raw.githubusercontent.com/DGandher/promocionINV/main/insignia.png'; }" 
                      alt="" 
@@ -618,20 +814,19 @@
 
         <div class="invitation-card" id="invitationCard">
             <div class="card-header">
+                <div class="honor-tag">Invitación de Honor</div>
                 <h1>PROMO ADHYS 2026</h1>
-                <p class="subtitle">I.E. Politécnico Regional del Centro - 5to M</p>
+                <p class="subtitle">I.E. "Politécnico Regional del Centro" - 5to M</p>
+                <p class="invitation-intro">
+                    Los Integrantes de la Promoción 2026 <strong>"ADHYS"</strong> tienen el agrado de invitar a Ud. y familia a la:
+                </p>
+                <div class="ceremony-title">Ceremonia y Fiesta de Promoción</div>
             </div>
 
             <div class="divider"></div>
 
-            <div class="students-section">
-                <h2>🎓 Integrantes de la Promoción</h2>
-                <div class="students-grid" id="studentsGrid"></div>
-            </div>
-
-            <div class="divider"></div>
-
-            <div class="event-date-badge">📅 Sábado, 26 de Diciembre de 2026 - 12:00 PM</div>
+            <!-- Fecha y Cuenta Regresiva -->
+            <div class="event-date-badge">📅 Sábado, 26 de Diciembre del 2026 • 11:00 a.m.</div>
             <div class="countdown-title">⏳ Cuenta Regresiva para la Gran Noche</div>
             <div class="countdown-grid">
                 <div class="time-card">
@@ -652,19 +847,112 @@
                 </div>
             </div>
 
+            <!-- Lugar y Código de Vestimenta -->
             <div class="location-card">
                 <h3>📍 Lugar del Evento</h3>
-                <p>Local de Recepciones <strong>"EL HUARANGAL"</strong><br>El Tambo, Huancayo</p>
+                <p>
+                    Local de Recepciones <strong>"EL HUARANGAL"</strong><br>
+                    Jr. Santa Rosa N° 987 — El Tambo, Huancayo
+                </p>
                 
                 <a href="https://maps.app.goo.gl/YcQLvxysGjAZB7RcA" target="_blank" class="btn-maps">
                     🗺️ Ver Ubicación en Google Maps
                 </a>
+
+                <div class="dress-code-box">
+                    <div class="dress-pill">🤵 Caballeros: <strong>Terno</strong></div>
+                    <div class="dress-pill">👗 Damas: <strong>Vestido</strong></div>
+                </div>
             </div>
 
             <div class="divider"></div>
 
+            <!-- Programa General -->
+            <div>
+                <h2 class="section-title">📜 Programa General</h2>
+                <div class="program-container">
+                    <ul class="program-list">
+                        <li class="program-item">Recepción de invitados</li>
+                        <li class="program-item">Inicio de ceremonia de los integrantes de la Promoción</li>
+                        <li class="program-item">Palabras de la Directora</li>
+                        <li class="program-item">Palabras de la Asesora</li>
+                        <li class="program-item">Palabras del Presidente de la Junta Directiva</li>
+                        <li class="program-item">Palabras de Bienvenida del estudiante <strong>Poma Yaranga Andher</strong></li>
+                        <li class="program-item">Palabras del estudiante <strong>Muñoz Gabriel Samir</strong></li>
+                        <li class="program-item">Palabras del estudiante <strong>Medrano Guidotti Fernando</strong></li>
+                        <li class="program-item">Palabras del estudiante <strong>Pumatanca Diaz Paolo</strong></li>
+                        <li class="program-item">Palabras del estudiante <strong>Pallarco Herrera Diego</strong></li>
+                        <li class="program-item">Palabras de despedida del estudiante <strong>Tito Condori Emerson</strong></li>
+                        <li class="program-item">Presentación de Huaylas a cargo del alumno <strong>Palomino Cardenas Junior</strong></li>
+                        <li class="program-item">Presentación de canto con guitarra a cargo de los alumnos <strong>Layme Tapara</strong> y <strong>Medrano Guidotti</strong></li>
+                        <li class="program-item"><strong>Brindis de Honor</strong></li>
+                        <li class="program-item">Coreografía a cargo de la Promoción</li>
+                        <li class="program-item">Baile Tiempo de Vals</li>
+                        <li class="program-item">Entrega de Recordatorios</li>
+                        <li class="program-item">Almuerzo</li>
+                        <li class="program-item"><strong>Baile General</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Autoridades y Junta Directiva -->
+            <div>
+                <h2 class="section-title">🏛️ Autoridades</h2>
+                <div class="authorities-grid">
+                    <div class="info-box">
+                        <span class="role">Directora</span>
+                        <span class="person">Haydee Luz Muriel Cáceres</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="role">Docente / Asesora</span>
+                        <span class="person">Elizabeth Lopez Caballero</span>
+                    </div>
+                </div>
+
+                <h2 class="section-title" style="margin-top: 22px;">🤝 Junta Directiva</h2>
+                <div class="board-grid">
+                    <div class="board-item">
+                        <strong>Presidente</strong>
+                        <span>Alex Tito Chinchay</span>
+                    </div>
+                    <div class="board-item">
+                        <strong>Vicepresidente</strong>
+                        <span>Juvenal Saúl Jiménez Lara</span>
+                    </div>
+                    <div class="board-item">
+                        <strong>Secretaria</strong>
+                        <span>Danitza Muñoz Reyes</span>
+                    </div>
+                    <div class="board-item">
+                        <strong>Tesorera</strong>
+                        <span>Yovana Guidotti Flores</span>
+                    </div>
+                    <div class="board-item">
+                        <strong>Delegada de Deportes</strong>
+                        <span>Gregoria Alberto Zenteno</span>
+                    </div>
+                    <div class="board-item">
+                        <strong>Vocal</strong>
+                        <span>Camilo Pumatanca Huamán</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Integrantes -->
+            <div>
+                <h2 class="section-title">🎓 Integrantes de la Promoción</h2>
+                <div class="students-grid" id="studentsGrid"></div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Confirmación de Asistencia -->
             <div class="rsvp-section">
-                <h2>Confirmar Asistencia</h2>
+                <h2 class="section-title">Confirmar Asistencia</h2>
                 <form id="rsvpForm">
                     <div class="form-group">
                         <label for="nombre">Nombre Completo:</label>
@@ -684,6 +972,11 @@
 
                 <div id="mensaje-confirmacion"></div>
             </div>
+
+            <p class="closing-note">
+                "Los Integrantes de la Promoción agradecen por anticipado su gentil asistencia."
+            </p>
+            <div class="closing-date">Diciembre del 2026</div>
         </div>
     </div>
 
@@ -860,7 +1153,7 @@
             }
         });
 
-        const targetDate = new Date("2026-12-26T12:00:00").getTime();
+        const targetDate = new Date("2026-12-26T11:00:00").getTime();
 
         function updateCountdown() {
             const now = new Date().getTime();
