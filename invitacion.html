@@ -46,7 +46,7 @@
             position: relative;
         }
 
-        /* CONTENEDOR DE FOTO DE FONDO EN PNG */
+        /* CONTENEDOR DE IMAGEN DE FONDO (CONECTADO A poli.png) */
         .bg-photo-wrapper {
             position: fixed;
             inset: 0;
@@ -54,24 +54,28 @@
             height: 100vh;
             z-index: 0;
             pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             overflow: hidden;
         }
 
         .bg-photo-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            width: 85%;
+            max-width: 650px;
+            height: 85%;
+            object-fit: contain; /* Cambia a 'cover' y width/height a 100% si subes una foto panorámica */
             object-position: center;
-            opacity: 0.25; /* Ajusta este valor (0.1 a 0.6) según qué tan visible quieras la foto */
-            filter: contrast(1.05) saturate(1.1);
+            opacity: 0.14; /* Ajusta entre 0.10 y 0.35 según qué tan visible quieras el fondo */
+            filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.3));
             transition: opacity 0.5s ease;
         }
 
-        /* Degradado sutil sobre la foto para mantener legibilidad */
+        /* Degradado sutil sobre el fondo para mantener legibilidad */
         .bg-photo-overlay {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at center, rgba(5, 13, 26, 0.35) 0%, rgba(5, 13, 26, 0.88) 100%);
+            background: radial-gradient(circle at center, rgba(5, 13, 26, 0.25) 0%, rgba(5, 13, 26, 0.88) 100%);
         }
 
         #particleCanvas {
@@ -783,9 +787,12 @@
 </head>
 <body>
 
-    <!-- FOTO DE FONDO (Coloca tu imagen PNG con el nombre "fondo.png" en la misma carpeta) -->
+    <!-- IMAGEN DE FONDO CONECTADA A poli.png CON FALLBACK AUTOMÁTICO -->
     <div class="bg-photo-wrapper">
-        <img id="customBgImage" src="fondo.png" alt="" onerror="this.style.display='none'">
+        <img id="customBgImage" 
+             src="poli.png" 
+             onerror="if (this.src.indexOf('Insignia.png') === -1 && this.src.indexOf('githubusercontent') === -1) { this.src='Insignia.png'; } else if (this.src.indexOf('githubusercontent') === -1) { this.src='https://raw.githubusercontent.com/DGandher/promocionINV/main/poli.png'; } else { this.style.display='none'; }" 
+             alt="">
         <div class="bg-photo-overlay"></div>
     </div>
 
